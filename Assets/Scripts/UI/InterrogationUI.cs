@@ -53,6 +53,7 @@ namespace DetectiveDeMentiras.UI
                 return;
             }
 
+            _chatManager.Initialize(_caseData.suspects);
             BuildSuspectButtons();
             SelectSuspect(GameState.Instance.SelectedSuspectIndex);
             SetThinking(false);
@@ -197,6 +198,7 @@ namespace DetectiveDeMentiras.UI
                 return;
             }
 
+            ClearError();
             var suspect = _caseData.suspects[_currentSuspectIndex];
             var npcMessage = new ChatMessage
             {

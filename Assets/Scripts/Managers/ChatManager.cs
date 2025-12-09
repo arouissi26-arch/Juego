@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using DetectiveDeMentiras.Data;
 using UnityEngine;
@@ -14,6 +15,24 @@ namespace DetectiveDeMentiras.Managers
         public ChatManager(int maxMessagesForContext = 10)
         {
             _maxMessagesForContext = Mathf.Max(2, maxMessagesForContext);
+        }
+
+        public void Initialize(IEnumerable<SuspectData> suspects)
+        {
+            _historyBySuspect.Clear();
+            if (suspects == null)
+            {
+                Debug.LogWarning("ChatManager: suspects list is null, initializing empty history.");
+                return;
+            }
+
+            foreach (var suspect in suspects.Where(s => s != null && !string.IsNullOrEmpty(s.name)))
+            {
+                if (!_historyBySuspect.ContainsKey(suspect.name))
+                {
+                    _historyBySuspect[suspect.name] = new List<ChatMessage>();
+                }
+            }
         }
 
         public void AppendMessage(string suspectName, ChatMessage message)

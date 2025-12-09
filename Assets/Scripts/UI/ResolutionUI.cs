@@ -37,6 +37,12 @@ namespace DetectiveDeMentiras.UI
 
         private void PopulateDropdown()
         {
+            if (suspectDropdown == null)
+            {
+                Debug.LogError("ResolutionUI: suspectDropdown no asignado.");
+                return;
+            }
+
             suspectDropdown.ClearOptions();
             var names = GameState.Instance.CurrentCase.suspects.Select(s => s.name).ToList();
             suspectDropdown.AddOptions(names);
@@ -46,6 +52,13 @@ namespace DetectiveDeMentiras.UI
         {
             if (suspectDropdown == null || reasonInput == null || resultText == null)
             {
+                Debug.LogError("ResolutionUI: faltan referencias en inspector.");
+                return;
+            }
+
+            if (suspectDropdown.options == null || suspectDropdown.options.Count == 0)
+            {
+                ShowImmediateError("No hay sospechosos para resolver.");
                 return;
             }
 

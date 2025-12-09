@@ -40,14 +40,20 @@ namespace DetectiveDeMentiras.UI
             if (GameState.Instance == null)
             {
                 Debug.LogError("MainMenuUI: GameState is missing in scene.");
-                feedbackText.text = "Falta GameState en la escena.";
+                if (feedbackText != null)
+                {
+                    feedbackText.text = "Falta GameState en la escena.";
+                }
                 return;
             }
 
             var loaded = GameState.Instance.LoadDefaultCase();
             if (!loaded)
             {
-                feedbackText.text = "No se pudo cargar el caso.";
+                if (feedbackText != null)
+                {
+                    feedbackText.text = "No se pudo cargar el caso.";
+                }
                 return;
             }
 
