@@ -1,0 +1,55 @@
+{
+  "title": "El reloj robado",
+  "context": "Se perdió un reloj de lujo en la oficina durante la noche de un lanzamiento. Cinco empleados estuvieron presentes y cada uno tiene una historia diferente.",
+  "suspects": [
+    {
+      "name": "Lucía",
+      "personality": "Metódica, directa y algo impaciente",
+      "alibi": "Estaba cerrando el inventario en el almacén",
+      "secret": "Cubrió a un compañero en un error previo",
+      "isLiar": false,
+      "keyTruths": ["Revisa constantemente el reloj para ser puntual", "No le agrada quedarse hasta tarde"],
+      "keyLies": ["Dice que no vio a nadie entrar al almacén"]
+    },
+    {
+      "name": "Marco",
+      "personality": "Simpático pero evasivo",
+      "alibi": "Salió al estacionamiento a fumar",
+      "secret": "Tiene deudas y miedo a ser despedido",
+      "isLiar": true,
+      "keyTruths": ["Estaba nervioso toda la noche", "Conoce los horarios de seguridad"],
+      "keyLies": ["Niega haber entrado a la oficina principal", "Asegura que no necesita dinero"]
+    },
+    {
+      "name": "Sara",
+      "personality": "Curiosa y detallista",
+      "alibi": "Preparaba la presentación desde la sala de juntas",
+      "secret": "Sospecha de todos y toma notas en su libreta",
+      "isLiar": false,
+      "keyTruths": ["Escuchó pasos cerca del despacho", "Tiene buena memoria visual"],
+      "keyLies": ["No recuerda si cerró la puerta", "Dice que no habla con seguridad"]
+    },
+    {
+      "name": "Diego",
+      "personality": "Relajado, intenta evitar conflictos",
+      "alibi": "Ajustaba luces en el escenario",
+      "secret": "Quiso irse temprano pero lo detuvieron",
+      "isLiar": false,
+      "keyTruths": ["Vio la caja fuerte abierta", "Escuchó una discusión breve"],
+      "keyLies": ["Afirma que no conoce la clave de la caja", "Dice que nunca se acercó a la oficina"]
+    },
+    {
+      "name": "Valentina",
+      "personality": "Seria y profesional",
+      "alibi": "Revisaba correos en su escritorio",
+      "secret": "Está cansada de cubrir turnos nocturnos",
+      "isLiar": false,
+      "keyTruths": ["Escuchó a Marco hablar por teléfono", "Notó que faltaba el reloj a medianoche"],
+      "keyLies": ["No se levantó de su escritorio", "Dice que no conoce a seguridad"]
+    }
+  ],
+  "solution": {
+    "liarName": "Marco",
+    "reason": "Marco tenía deudas, conocía la rutina de seguridad y fue visto en la oficina principal a pesar de negarlo. Su coartada en el estacionamiento no coincide con los tiempos en que faltó el reloj."
+  }
+}
